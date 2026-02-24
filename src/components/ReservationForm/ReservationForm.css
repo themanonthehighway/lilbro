@@ -1,0 +1,139 @@
+.reservation-section {
+    background-color: var(--color-bg-light);
+    /* 깔끔한 배경 */
+    position: relative;
+}
+
+.reservation-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-border), transparent);
+}
+
+.reservation-desc {
+    text-align: center;
+    color: var(--color-text-muted);
+    margin-bottom: 3rem;
+    line-height: 1.6;
+    font-size: 1.05rem;
+}
+
+.form-container {
+    max-width: 650px;
+    margin: 0 auto;
+    background-color: var(--color-bg-card);
+    padding: 3.5rem;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--color-border);
+}
+
+.reservation-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.8rem;
+}
+
+.form-group.row {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.form-group.row .form-field {
+    flex: 1;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.6rem;
+    font-weight: 500;
+    color: var(--color-text-main);
+    font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.9rem 1.2rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    background-color: transparent;
+    color: var(--color-text-main);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #adb5bd;
+    font-size: 0.9rem;
+}
+
+.submit-btn {
+    margin-top: 1rem;
+    width: 100%;
+    padding: 1.2rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.submit-btn:disabled {
+    background-color: var(--color-border);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+    color: var(--color-text-muted);
+}
+
+.submit-success-msg {
+    margin-top: 1.5rem;
+    padding: 1.2rem;
+    background-color: rgba(76, 175, 80, 0.1);
+    color: #2e7d32;
+    border-radius: var(--radius-sm);
+    text-align: center;
+    font-weight: 500;
+    line-height: 1.5;
+    animation: fadeInDown 0.5s ease-out;
+    border: 1px solid rgba(76, 175, 80, 0.2);
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .form-container {
+        padding: 2.5rem 1.5rem;
+    }
+
+    .form-group.row {
+        flex-direction: column;
+        gap: 1.8rem;
+    }
+}

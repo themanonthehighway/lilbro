@@ -1,0 +1,94 @@
+.location-section {
+    background-color: var(--color-bg-light);
+    /* 갤러리/QnA와 다른 배경색으로 구분감 부여 시 조정 가능 */
+}
+
+.location-content {
+    display: flex;
+    gap: 3rem;
+    background-color: var(--color-bg-card);
+    padding: 2.5rem;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    align-items: center;
+}
+
+.map-container {
+    flex: 1.2;
+    height: 400px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    position: relative;
+    /* 살짝 프레임 느낌 주도록 보더 추가 */
+    border: 1px solid var(--color-border);
+    min-width: 300px;
+}
+
+.location-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+.info-block {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+}
+
+.info-icon {
+    font-size: 1.5rem;
+    color: var(--color-primary);
+    background-color: rgba(212, 175, 55, 0.1);
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    flex-shrink: 0;
+    transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.info-block:hover .info-icon {
+    transform: scale(1.1);
+    background-color: var(--color-primary);
+    color: white;
+}
+
+.info-text h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    color: var(--color-text-main);
+    font-weight: 700;
+}
+
+.info-text p {
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    margin-bottom: 0.2rem;
+}
+
+.detail-address {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+@media (max-width: 992px) {
+    .location-content {
+        flex-direction: column;
+        padding: 1.5rem;
+        gap: 2rem;
+    }
+
+    .map-container {
+        width: 100%;
+        height: 300px;
+        flex: none;
+    }
+
+    .location-info {
+        width: 100%;
+    }
+}
